@@ -1,0 +1,21 @@
+# Postgres 17 with the pgvector extension, for the vector index. Port 5433 so it does not clash with a local Postgres.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: gst-rag-db
+    environment:
+      POSTGRES_USER: gst
+      POSTGRES_PASSWORD: gst
+      POSTGRES_DB: gst_rag
+    ports:
+      - "5433:5432"
+    volumes:
+      - gst_rag_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gst -d gst_rag"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  gst_rag_pg:

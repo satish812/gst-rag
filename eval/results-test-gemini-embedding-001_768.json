@@ -1,0 +1,216 @@
+{
+  "split": "test",
+  "embedder": "gemini-embedding-001@768",
+  "faqs": 221,
+  "questions": {
+    "single": 155,
+    "multi": 16,
+    "unanswerable": 17
+  },
+  "tuned_on_dev": {
+    "rrf_k": 10,
+    "bm25_weight": 0.0,
+    "dev_hybrid_mrr": 0.9355,
+    "dev_dense_mrr": 0.9355,
+    "best_base": "dense",
+    "graph_weight": 0.0,
+    "graph_seeds": 1,
+    "dev_graph_both5": 0.875,
+    "dev_graph_mrr": 0.9355
+  },
+  "abstain": {
+    "min_score": 0.6371313333511353,
+    "dev_balanced_accuracy": 1.0,
+    "dev_answerable": 73,
+    "dev_unanswerable": 8,
+    "dev_gap": [
+      0.6302,
+      0.644
+    ]
+  },
+  "retrieval": {
+    "bm25": {
+      "mode": "bm25",
+      "n_single": 155,
+      "r1": 0.6645,
+      "r3": 0.8387,
+      "r5": 0.8774,
+      "mrr": 0.7534,
+      "n_multi": 16,
+      "both5": 0.3125,
+      "any5": 0.8125,
+      "ms_per_query": 1.7447912280642828,
+      "misses": [
+        "s-gc57-gst-registration-applica-003",
+        "s-gc57-amendment-gst-registrati-005",
+        "s-gc57-cancellation-gst-registr-008",
+        "s-gc57-simplified-registration-002",
+        "s-gc57-simplified-registration-004",
+        "s-gc57-refunds-002",
+        "s-gc57-refunds-005",
+        "s-gc57-refunds-015",
+        "s-gc57-refunds-017",
+        "s-gc57-refund-itc-accumulated-i-007",
+        "s-gc57-reforms-rationalization-005",
+        "s-gc57-issues-services-024",
+        "s-gc57-issues-services-029",
+        "s-gc56-gst-rate-changes-56th-gs-001",
+        "s-gc56-gst-rate-changes-56th-gs-002",
+        "s-gc56-gst-rate-changes-56th-gs-010",
+        "s-gc56-gst-rate-changes-56th-gs-038",
+        "s-gc56-gst-rate-changes-56th-gs-053",
+        "s-gc56-gst-rate-changes-56th-gs-058"
+      ]
+    },
+    "dense-doc": {
+      "mode": "dense-doc",
+      "n_single": 155,
+      "r1": 0.871,
+      "r3": 0.9677,
+      "r5": 0.9871,
+      "mrr": 0.9199,
+      "n_multi": 16,
+      "both5": 0.75,
+      "any5": 0.9375,
+      "ms_per_query": 1.8208900584678618,
+      "misses": [
+        "s-gc57-refunds-005",
+        "s-gc57-refunds-017"
+      ]
+    },
+    "dense": {
+      "mode": "dense",
+      "n_single": 155,
+      "r1": 0.8839,
+      "r3": 0.9806,
+      "r5": 0.9806,
+      "mrr": 0.9298,
+      "n_multi": 16,
+      "both5": 0.6875,
+      "any5": 1.0,
+      "ms_per_query": 2.234580116944724,
+      "misses": [
+        "s-gc57-gst-registration-applica-003",
+        "s-gc57-refunds-005",
+        "s-gc57-refunds-017"
+      ]
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "n_single": 155,
+      "r1": 0.8839,
+      "r3": 0.9806,
+      "r5": 0.9806,
+      "mrr": 0.9298,
+      "n_multi": 16,
+      "both5": 0.6875,
+      "any5": 1.0,
+      "ms_per_query": 4.224222807027467,
+      "misses": [
+        "s-gc57-gst-registration-applica-003",
+        "s-gc57-refunds-005",
+        "s-gc57-refunds-017"
+      ]
+    },
+    "dense-graph": {
+      "mode": "dense-graph",
+      "n_single": 155,
+      "r1": 0.8839,
+      "r3": 0.9806,
+      "r5": 0.9806,
+      "mrr": 0.9298,
+      "n_multi": 16,
+      "both5": 0.6875,
+      "any5": 1.0,
+      "ms_per_query": 2.424307017543214,
+      "misses": [
+        "s-gc57-gst-registration-applica-003",
+        "s-gc57-refunds-005",
+        "s-gc57-refunds-017"
+      ]
+    },
+    "hybrid-graph": {
+      "mode": "hybrid-graph",
+      "n_single": 155,
+      "r1": 0.8839,
+      "r3": 0.9806,
+      "r5": 0.9806,
+      "mrr": 0.9298,
+      "n_multi": 16,
+      "both5": 0.6875,
+      "any5": 1.0,
+      "ms_per_query": 3.22186374268052,
+      "misses": [
+        "s-gc57-gst-registration-applica-003",
+        "s-gc57-refunds-005",
+        "s-gc57-refunds-017"
+      ]
+    }
+  },
+  "rerank_sample": {
+    "dense": {
+      "mode": "dense",
+      "n_single": 40,
+      "r1": 0.9,
+      "r3": 0.975,
+      "r5": 0.975,
+      "mrr": 0.9375,
+      "n_multi": 16,
+      "both5": 0.6875,
+      "any5": 1.0,
+      "ms_per_query": 1.4769035714640009,
+      "misses": [
+        "s-gc57-refunds-017"
+      ]
+    },
+    "dense-rerank": {
+      "mode": "dense-rerank",
+      "n_single": 40,
+      "r1": 0.975,
+      "r3": 0.975,
+      "r5": 0.975,
+      "mrr": 0.975,
+      "n_multi": 16,
+      "both5": 0.8125,
+      "any5": 1.0,
+      "ms_per_query": 1.855228571457701,
+      "misses": [
+        "s-gc57-refunds-017"
+      ]
+    }
+  },
+  "pipeline": "dense-rerank",
+  "answers": {
+    "mode": "dense-rerank",
+    "n": 73,
+    "answerable": 56,
+    "answered": 56,
+    "correct": 52,
+    "partial": 3,
+    "faithful": 53,
+    "graded": 56,
+    "citation_hit": 54,
+    "unanswerable": 17,
+    "refused_unanswerable": 17,
+    "refused_answerable": 0,
+    "examples": [
+      {
+        "question": "What is the procedure to update the registered legal business name on my tax profile?",
+        "answer": "You need to submit an application in FORM GST REG-14 on the common portal [gc57-amendment-gst-registrati-002]. After successful submission and successful validation of the PAN details you provide, the system will amend the legal name [gc57-amendment-gst-registrati-002]."
+      },
+      {
+        "question": "Which group of people or business owners will actually save money because of the tax waiver on coffee curing services?",
+        "answer": "The exemption for coffee curing services provided by the coffee curer to coffee cultivators will primarily benefit the coffee cultivator by reducing the cost of getting the coffee processed or cured [gc57-issues-services-039]."
+      },
+      {
+        "question": "Can I claim an accumulated tax credit refund if my raw material services are taxed higher than my final products?",
+        "answer": "No, refund of accumulated ITC is not available merely because the rate of tax on input services is higher than the rate of outward supplies [gc57-refund-itc-accumulated-i-003]. The existence of an inverted duty structure is determined strictly by comparing the tax rate on inputs with the tax rate on output supplies [gc57-refund-itc-accumulated-i-003]."
+      },
+      {
+        "question": "What is the new tax rate for running a salon or fitness center in India?",
+        "answer": "Beauty and physical well-being services, including salons and fitness centers, will attract a GST rate of 5% without ITC [gc56-gst-rate-changes-56th-gs-072]."
+      }
+    ],
+    "median_ms": 6560.3
+  }
+}

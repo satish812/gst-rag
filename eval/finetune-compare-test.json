@@ -1,0 +1,62 @@
+[
+  {
+    "model": "bge-small (untuned)",
+    "mode": "dense-doc",
+    "r1": 0.7806,
+    "r3": 0.8968,
+    "r5": 0.9742,
+    "mrr": 0.851,
+    "both5": 0.5625,
+    "ms_per_query": 168.2
+  },
+  {
+    "model": "bge-small (untuned)",
+    "mode": "dense",
+    "r1": 0.7742,
+    "r3": 0.9161,
+    "r5": 0.9677,
+    "mrr": 0.8509,
+    "both5": 0.4375,
+    "ms_per_query": 57.5
+  },
+  {
+    "model": "bge-small fine-tuned, dev FAQs only (strict)",
+    "mode": "dense-doc",
+    "r1": 0.8194,
+    "r3": 0.9419,
+    "r5": 0.9806,
+    "mrr": 0.8843,
+    "both5": 0.5625,
+    "ms_per_query": 72.0
+  },
+  {
+    "model": "bge-small fine-tuned, dev FAQs only (strict)",
+    "mode": "dense",
+    "r1": 0.8129,
+    "r3": 0.9419,
+    "r5": 0.9806,
+    "mrr": 0.88,
+    "both5": 0.5,
+    "ms_per_query": 56.8
+  },
+  {
+    "model": "bge-small fine-tuned, all FAQs",
+    "mode": "dense-doc",
+    "r1": 0.9032,
+    "r3": 0.9871,
+    "r5": 0.9935,
+    "mrr": 0.9445,
+    "both5": 0.6875,
+    "ms_per_query": 57.9
+  },
+  {
+    "model": "bge-small fine-tuned, all FAQs",
+    "mode": "dense",
+    "r1": 0.9097,
+    "r3": 0.9742,
+    "r5": 0.9935,
+    "mrr": 0.946,
+    "both5": 0.6875,
+    "ms_per_query": 62.6
+  }
+]

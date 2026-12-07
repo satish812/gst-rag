@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev,api]"
+      # No API key and no network: every model call in the tests is replaced by a fake.
+      - run: pytest -q
+
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: gst
+          POSTGRES_PASSWORD: gst
+          POSTGRES_DB: gst_rag
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U gst -d gst_rag" --health-interval 3s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev,postgres]"
+      - run: pytest -q tests/test_store.py
+        env:
+          DATABASE_URL: postgresql://gst:gst@localhost:5433/gst_rag

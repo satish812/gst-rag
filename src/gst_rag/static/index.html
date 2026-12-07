@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GST FAQ Assistant</title>
+<style>
+  :root { --bg: #f7f7f5; --card: #fff; --ink: #1b1b1b; --muted: #5d6166; --line: #e3e3df; --accent: #1f3a5f; --warn: #8a5300; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141518; --card: #1d1f23; --ink: #ececec; --muted: #a3a7ad; --line: #2e3137; --accent: #9cb8de; --warn: #e0b060; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; font-size: .95rem; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; padding: 12px 14px; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  button { padding: 12px 18px; font: inherit; border: 0; border-radius: 8px; background: var(--accent); color: var(--bg); cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .examples { margin: 10px 0 28px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .examples button { background: transparent; color: var(--accent); border: 1px solid var(--line); padding: 5px 10px; font-size: .85rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+  .answer { font-size: 1.05rem; }
+  .answer a { color: var(--accent); text-decoration: none; font-size: .8em; font-weight: 600; vertical-align: super; padding: 0 1px; }
+  .src .n { color: var(--muted); font-weight: 600; margin-right: 4px; }
+  .refused { color: var(--warn); }
+  .meta { color: var(--muted); font-size: .82rem; margin-top: 10px; }
+  h2 { font-size: .9rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 24px 0 8px; }
+  .src { border-top: 1px solid var(--line); padding: 10px 0; }
+  .src:first-of-type { border-top: 0; }
+  .src a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .src .q { margin: 2px 0; }
+  .src .s { color: var(--muted); font-size: .85rem; }
+  footer { color: var(--muted); font-size: .8rem; margin-top: 40px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GST FAQ Assistant</h1>
+  <p class="sub">Answers only from the GST Council's official FAQs, with a source for every sentence. Not tax advice.</p>
+  <form id="f"><input id="q" placeholder="Ask about GST registration, refunds, rates, e-commerce sellers..." autocomplete="off" required><button id="go">Ask</button></form>
+  <div class="examples" id="ex"></div>
+  <div id="out"></div>
+  <footer>Sources: FAQs from the 56th and 57th GST Council meetings. Retrieval: vector search over two embeddings per FAQ, re-ranked by an LLM. Settings tuned on a held-out dev set.</footer>
+</main>
+<script>
+const examples = ["I sell on Amazon from Hyderabad. Can I register in another state through the marketplace?",
+  "How quickly will I get part of my refund after applying?", "Can GST officers arrest me now?",
+  "What is the income tax slab this year?"];
+const ex = document.getElementById("ex");
+examples.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => { q.value = t; ask(); }; ex.appendChild(b); });
+const q = document.getElementById("q"), out = document.getElementById("out"), go = document.getElementById("go");
+document.getElementById("f").onsubmit = e => { e.preventDefault(); ask(); };
+function esc(s) { return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+async function ask() {
+  go.disabled = true; out.innerHTML = '<div class="card">Searching the FAQs...</div>';
+  try {
+    const r = await fetch("/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q.value})});
+    const d = await r.json();
+    if (!r.ok) {  // FastAPI sends detail as a string (our errors) or a list of field errors (validation)
+      const msg = Array.isArray(d.detail) ? d.detail.map(x => x.msg).join("; ") : (d.detail || r.statusText);
+      throw new Error(msg);
+    }
+    const num = {}; d.citations.forEach((c, i) => { num[c.id] = i + 1; });  // [gc57-...] -> [1], matching the list below
+    const text = esc(d.answer).replace(/\[([^\]]+)\]/g, (m, ids) => ids.split(",").map(i => i.trim()).filter(i => num[i])
+      .map(i => `<a href="#${i}" title="${i}">[${num[i]}]</a>`).join(""));
+    let html = `<div class="card"><div class="answer ${d.refused ? "refused" : ""}">${text}</div><div class="meta">${d.ms} ms${d.refused ? " - " + esc(d.reason) : ""}</div></div>`;
+    const list = d.citations.length ? d.citations : d.retrieved;
+    html += `<h2>${d.citations.length ? "Sources cited" : "Closest FAQs found"}</h2><div class="card">` + list.map((s, i) =>
+      `<div class="src" id="${s.id}">${d.citations.length ? `<span class="n">[${i + 1}]</span>` : ""}<a href="${s.url}" target="_blank" rel="noopener">${esc(s.id)}</a> <span class="s">${esc(s.section)} - page ${s.page}</span><div class="q">${esc(s.question)}</div></div>`).join("") + "</div>";
+    out.innerHTML = html;
+  } catch (e) { out.innerHTML = `<div class="card refused">Error: ${esc(String(e.message || e))}</div>`; }
+  go.disabled = false;
+}
+</script>
+</body>
+</html>

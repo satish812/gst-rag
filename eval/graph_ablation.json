@@ -1,0 +1,82 @@
+[
+  {
+    "split": "dev",
+    "graph_weight": 0.0,
+    "mrr": 0.9355,
+    "r1": 0.8923,
+    "both5": 0.875,
+    "n_multi": 8
+  },
+  {
+    "split": "dev",
+    "graph_weight": 0.1,
+    "mrr": 0.933,
+    "r1": 0.8923,
+    "both5": 0.875,
+    "n_multi": 8
+  },
+  {
+    "split": "dev",
+    "graph_weight": 0.2,
+    "mrr": 0.9245,
+    "r1": 0.8923,
+    "both5": 0.875,
+    "n_multi": 8
+  },
+  {
+    "split": "dev",
+    "graph_weight": 0.35,
+    "mrr": 0.9215,
+    "r1": 0.8923,
+    "both5": 0.875,
+    "n_multi": 8
+  },
+  {
+    "split": "dev",
+    "graph_weight": 0.5,
+    "mrr": 0.9213,
+    "r1": 0.8923,
+    "both5": 0.875,
+    "n_multi": 8
+  },
+  {
+    "split": "test",
+    "graph_weight": 0.0,
+    "mrr": 0.9298,
+    "r1": 0.8839,
+    "both5": 0.6875,
+    "n_multi": 16
+  },
+  {
+    "split": "test",
+    "graph_weight": 0.1,
+    "mrr": 0.9242,
+    "r1": 0.8839,
+    "both5": 0.75,
+    "n_multi": 16
+  },
+  {
+    "split": "test",
+    "graph_weight": 0.2,
+    "mrr": 0.9215,
+    "r1": 0.8839,
+    "both5": 0.8125,
+    "n_multi": 16
+  },
+  {
+    "split": "test",
+    "graph_weight": 0.35,
+    "mrr": 0.9208,
+    "r1": 0.8839,
+    "both5": 0.875,
+    "n_multi": 16
+  },
+  {
+    "split": "test",
+    "graph_weight": 0.5,
+    "mrr": 0.9189,
+    "r1": 0.8839,
+    "both5": 0.875,
+    "n_multi": 16
+  }
+]

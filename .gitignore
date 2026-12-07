@@ -1,0 +1,17 @@
+# The documents belong to the GST Council: they are downloaded by `gst-rag ingest`, never committed.
+data/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.env
+.venv/
+
+# local models and training checkpoints (rebuilt by `gst-rag finetune`)
+models/
+
+# editor / assistant local config
+.claude/
